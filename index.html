@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="vbqu" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' file: 'self'; style-src 'unsafe-inline'; img-src blob: data:"
+    />
+    <title>IconParcel · vbqu</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --a: #9cfadd;
+        --b: #35a6ff;
+        margin: 0;
+        color: #f6f8ff;
+        background:
+          radial-gradient(ellipse at 14% 0%, #9cfadd25, transparent 58%),
+          radial-gradient(ellipse at 100% 50%, #35a6ff24, transparent 55%),
+          #090e1b;
+        min-height: 100vh;
+        font:
+          15px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        width: min(1160px, 93%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 24px 0;
+        border-bottom: 1px solid #ffffff1a;
+      }
+      strong {
+        font-size: 22px;
+        letter-spacing: -0.7px;
+      }
+      b {
+        color: var(--a);
+      }
+      header b {
+        background: linear-gradient(145deg, var(--a), var(--b));
+        color: #102036;
+        font: bold 20px/42px monospace;
+        display: inline-block;
+        width: 42px;
+        border-radius: 13px;
+        text-align: center;
+        margin-right: 12px;
+        box-shadow: 0 6px 26px #9cfadd33;
+      }
+      header span {
+        font-size: 13px;
+        background: #ffffff09;
+        padding: 7px 14px;
+        border: 1px solid #ffffff20;
+        border-radius: 50px;
+        color: #d5e0ee;
+      }
+      h1 {
+        font-size: clamp(34px, 4.7vw, 58px);
+        letter-spacing: -0.06em;
+        line-height: 1.04;
+        margin: 36px 0 12px;
+      }
+      p,
+      small,
+      footer {
+        color: #b4c1d6;
+      }
+      p {
+        margin: 0 0 26px;
+        font-size: 16px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 354px;
+        gap: 18px;
+        align-items: start;
+      }
+      section,
+      aside {
+        min-width: 0;
+        background: linear-gradient(138deg, #ffffff0d, #ffffff03), #11192bbd;
+        border: 1px solid #ffffff21;
+        border-radius: 23px;
+        box-shadow:
+          inset 0 1px #ffffff15,
+          0 20px 70px #0003;
+        backdrop-filter: blur(24px);
+        padding: 22px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        border: 1px solid #ffffff24;
+        background: #0d162a;
+        color: inherit;
+        padding: 10px 13px;
+        border-radius: 11px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        font-weight: 620;
+        cursor: pointer;
+        background: #ffffff09;
+        transition:
+          background 0.16s,
+          border-color 0.16s;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        border-color: var(--a);
+        background: #9cfadd1b;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      button.primary {
+        color: #101825;
+        background: linear-gradient(145deg, #fff5, transparent), var(--a);
+        box-shadow: 0 4px 20px #9cfadd20;
+      }
+      button.primary:hover {
+        filter: brightness(1.09);
+      }
+      label {
+        display: block;
+        color: #ccdaef;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+      label input:not([type="checkbox"]),
+      select {
+        display: block;
+        margin-top: 6px;
+        width: 100%;
+      }
+      input[type="range"] {
+        accent-color: var(--a);
+        padding: 0;
+      }
+      input[type="color"] {
+        height: 42px;
+        padding: 4px;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--a);
+        vertical-align: middle;
+      }
+      output {
+        color: var(--a);
+        float: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 32px 18px;
+        min-height: 292px;
+        margin: 18px 0;
+        border-radius: 15px;
+        border: 1px solid #ffffff15;
+        background:
+          repeating-conic-gradient(#ffffff08 0 25%, transparent 0 50%) 0/24px
+            24px,
+          #0b1222;
+      }
+      canvas {
+        image-rendering: pixelated;
+        max-width: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .stage canvas {
+        width: 100%;
+        max-height: 300px;
+      }
+      #msg {
+        color: #ffb598;
+        overflow-wrap: anywhere;
+        margin-top: 8px;
+      }
+      footer {
+        padding: 22px 0;
+        font-size: 13px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #ffffff1a;
+        margin: 22px 0;
+      }
+      code {
+        color: var(--a);
+      }
+      :focus-visible {
+        outline: 3px solid var(--a);
+        outline-offset: 3px;
+      }
+      @media (max-width: 840px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          min-height: 174px;
+        }
+        aside,
+        section {
+          padding: 16px;
+        }
+        header {
+          padding: 16px 0;
+        }
+        header span {
+          font-size: 11px;
+        }
+        button {
+          font-size: 14px;
+        }
+      }
+
+      textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 110px;
+        border: 1px solid #ffffff27;
+        border-radius: 12px;
+        background: #070e1f95;
+        padding: 14px;
+        color: #e8efff;
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+      }
+      #out {
+        color: var(--a);
+        margin: 14px 0 8px;
+        min-height: 180px;
+      }
+      #display {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        max-height: 340px;
+        overflow: auto;
+        margin: 15px 0;
+        padding: 20px;
+        border: 1px solid #ffffff1a;
+        border-radius: 15px;
+        background: #0811219e;
+      }
+      #display:empty {
+        display: none;
+      }
+      #display div {
+        padding: 10px 0;
+        border-bottom: 1px solid #ffffff15;
+      }
+      #info {
+        font-size: 14px;
+        color: var(--a);
+        margin: 12px 0;
+      }
+      #help {
+        margin: 16px 0 0;
+        font-size: 14px;
+      }
+      #swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      #swatches button {
+        min-width: 52px;
+        flex: 1;
+      }
+      #result {
+        width: auto;
+        max-height: 320px;
+      }
+      @media (min-width: 1000px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr) 390px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong><b>I</b>IconParcel</strong><span>● &nbsp; Runs offline</span>
+      </header>
+      <h1>One logo, <b>six icon sizes.</b></h1>
+      <p>Package square PNG icons and a web app manifest from one image.</p>
+      <div class="layout">
+        <section>
+          <div class="row">
+            <h2>Live preview</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <div class="stage">
+            <canvas id="result" aria-label="Output preview"></canvas>
+          </div>
+          <div id="display"></div>
+          <div id="swatches"></div>
+          <div id="info"></div>
+          <div class="row">
+            <button id="png">Save PNG</button
+            ><button class="primary" id="save">Download ZIP ↓</button>
+          </div>
+          <div id="msg" role="alert"></div>
+        </section>
+        <aside>
+          <h2>Customize</h2>
+          <label
+            >Logo<input
+              type="file"
+              id="file"
+              accept="image/png,image/webp,image/jpeg" /></label
+          ><label
+            >App name<input id="name" value="Moonlight" maxlength="60" /></label
+          ><label
+            >Fit<select id="fit">
+              <option>Contain</option>
+              <option>Cover</option>
+            </select></label
+          ><label
+            >Inset percentage<input
+              type="number"
+              id="pad"
+              min="0"
+              max="35"
+              value="12" /></label
+          ><label
+            >Theme color<input id="bg" type="color" value="#17264c" /></label
+          ><label
+            ><input type="checkbox" id="clear" /> Transparent background</label
+          >
+          <hr />
+          <p id="help">
+            Inspect the 16, 32 and 48 pixel previews at their actual size before
+            downloading.
+          </p>
+        </aside>
+      </div>
+      <footer>
+        <span>IconParcel &nbsp; / &nbsp; by vbqu</span
+        ><span>Local processing · MIT license</span>
+      </footer>
+    </main>
+    <script src="fflate.js"></script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        num = (id) => Number($(id).value);
+      function download(name, data) {
+        const a = document.createElement("a");
+        a.download = name;
+        a.href = URL.createObjectURL(data);
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      }
+      const canvas = $("result"),
+        ctx = canvas.getContext("2d", { willReadFrequently: true });
+      function png(c) {
+        return new Promise((resolve, reject) =>
+          c.toBlob((blob) =>
+            blob ? resolve(blob) : reject(Error("PNG encoding failed")),
+          ),
+        );
+      }
+      function zip(files) {
+        return new Blob([fflate.zipSync(files, { level: 1 })], {
+          type: "application/zip",
+        });
+      }
+
+      const val = (id) => $(id).value;
+      function check(ok, msg) {
+        if (!ok) throw Error(msg);
+      }
+      function integer(id, min, max) {
+        const x = num(id);
+        check(
+          val(id) !== "" && Number.isInteger(x) && x >= min && x <= max,
+          "Enter a whole number between " + min + " and " + max + ".",
+        );
+        return x;
+      }
+      function line(text) {
+        const el = document.createElement("div");
+        el.textContent = text;
+        $("display").append(el);
+        return el;
+      }
+      function error(e) {
+        $("msg").textContent = e.message;
+        $("info").textContent = "";
+        $("display").replaceChildren();
+        $("swatches").replaceChildren();
+        if ($("out")) $("out").value = "";
+        if ($("result")) $("result").width = 1;
+        document
+          .querySelectorAll("section button:not(#reset)")
+          .forEach((b) => (b.disabled = true));
+      }
+      function run() {
+        $("msg").textContent = "";
+        $("display").replaceChildren();
+        $("swatches").replaceChildren();
+        try {
+          document
+            .querySelectorAll("section button:not(#reset)")
+            .forEach((b) => (b.disabled = false));
+          render();
+        } catch (e) {
+          error(e);
+        }
+      }
+      $("reset").onclick = () => {
+        for (const el of document.querySelectorAll(
+          "aside input,aside textarea,aside select",
+        )) {
+          if (el.tagName === "SELECT") el.selectedIndex = 0;
+          else if (el.type === "checkbox") el.checked = el.defaultChecked;
+          else el.value = el.defaultValue;
+        }
+        if (typeof demo === "function") demo();
+        run();
+      };
+      for (const el of document.querySelectorAll(
+        "aside input:not([type=file]),aside textarea,aside select",
+      ))
+        el.oninput = run;
+
+      let src = document.createElement("canvas"),
+        revision = 0;
+      const pen = src.getContext("2d", { willReadFrequently: true });
+      $("file").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const token = ++revision;
+        src.width = 0;
+        error(Error("Loading…"));
+        let img;
+        try {
+          check(
+            ["image/png", "image/webp", "image/jpeg"].includes(file.type) &&
+              file.size <= 24000000,
+            "Choose a PNG, JPEG or WebP under 24 MB.",
+          );
+          img = await createImageBitmap(file);
+          if (token !== revision) return;
+          check(
+            img.width * img.height <= 16000000 &&
+              Math.max(img.width, img.height) <= 8192,
+            "Limit images to 16 megapixels and 8192 pixels per side.",
+          );
+          src.width = img.width;
+          src.height = img.height;
+          pen.drawImage(img, 0, 0);
+          run();
+        } catch (e) {
+          if (token === revision) error(e);
+        } finally {
+          img?.close();
+        }
+      };
+
+      $("png").onclick = async () =>
+        download("IconParcel.png", await png(canvas));
+
+      $("save").onclick = async () => {
+        try {
+          download("icons.zip", await bundle());
+        } catch (e) {
+          $("msg").textContent = e.message;
+        }
+      };
+      function demo() {
+        revision++;
+        src.width = src.height = 256;
+        for (const [x, y, r] of [
+          [100, 115, 93],
+          [192, 61, 36],
+          [188, 194, 41],
+        ]) {
+          const g = pen.createLinearGradient(30, 0, 240, 240);
+          g.addColorStop(0, "#abffe1");
+          g.addColorStop(1, "#497bff");
+          pen.fillStyle = g;
+          pen.beginPath();
+          pen.arc(x, y, r, 0, 7);
+          pen.fill();
+        }
+      }
+      const sizes = [16, 32, 48, 180, 192, 512];
+      function paint(c, size) {
+        c.width = c.height = size;
+        const g = c.getContext("2d");
+        if (!$("clear").checked) {
+          g.fillStyle = val("bg");
+          g.fillRect(0, 0, size, size);
+        }
+        const p = (size * integer("pad", 0, 35)) / 100,
+          w = size - 2 * p;
+        const scale =
+          w /
+          ($("fit").selectedIndex
+            ? Math.min(src.width, src.height)
+            : Math.max(src.width, src.height));
+        g.beginPath();
+        g.rect(p, p, w, w);
+        g.clip();
+        g.imageSmoothingQuality = "high";
+        g.drawImage(
+          src,
+          (size - src.width * scale) / 2,
+          (size - src.height * scale) / 2,
+          src.width * scale,
+          src.height * scale,
+        );
+        return c;
+      }
+      function render() {
+        check(
+          src.width && val("name").trim(),
+          "Select an image and enter a name.",
+        );
+        paint(canvas, 512);
+        canvas.style.width = "240px";
+        canvas.style.imageRendering = "auto";
+        for (const n of sizes.slice(0, 3))
+          $("swatches").append(paint(document.createElement("canvas"), n));
+        $("info").textContent = sizes.join(" · ") + " px  +  site.webmanifest";
+      }
+      async function bundle() {
+        const files = {},
+          manifest = { name: val("name"), theme_color: val("bg"), icons: [] };
+        const rendered = sizes.map((n) =>
+          paint(document.createElement("canvas"), n),
+        );
+        for (const c of rendered) {
+          const name = "icon-" + c.width + ".png";
+          files[name] = new Uint8Array(await (await png(c)).arrayBuffer());
+          manifest.icons.push({
+            src: name,
+            sizes: c.width + "x" + c.width,
+            type: "image/png",
+          });
+        }
+        files["site.webmanifest"] = fflate.strToU8(
+          JSON.stringify(manifest, null, 2),
+        );
+        return zip(files);
+      }
+      $("reset").click();
+    </script>
+  </body>
+</html>
