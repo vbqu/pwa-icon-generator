@@ -1,8 +1,8 @@
-# IconParcel
+# PWA Icon Generator · IconParcel
 
 **Package square PNG icons and a web app manifest from one image.**
 
-[Download ZIP](https://github.com/vbqu/IconParcel/archive/refs/heads/main.zip) · by [vbqu](https://github.com/vbqu) · [MIT](LICENSE)
+[Download ZIP](https://github.com/vbqu/pwa-icon-generator/archive/refs/heads/main.zip) · by [vbqu](https://github.com/vbqu) · [MIT](LICENSE)
 
 ![IconParcel with the built-in example](preview.png)
 
